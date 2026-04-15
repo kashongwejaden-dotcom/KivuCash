@@ -47,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               const SizedBox(height: 40),
               const Text("Current Balance", style: TextStyle(fontSize: 16, color: Colors.grey)),
-              Text("\$${_balance.toStringAsFixed(2)}", style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold)),
+              Text("${_balance.toStringAsFixed(2)} DoK", style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold)),
               const SizedBox(height: 40),
               Container(
                 padding: const EdgeInsets.all(16),

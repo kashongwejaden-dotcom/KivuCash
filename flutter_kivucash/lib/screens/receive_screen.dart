@@ -95,7 +95,7 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                 const SizedBox(height: 32),
                 _InfoRow(label: "From", value: _pendingTx!.senderPublicKey),
                 const SizedBox(height: 16),
-                _InfoRow(label: "Amount", value: "\$${_pendingTx!.amount.toStringAsFixed(2)}", isBold: true),
+                _InfoRow(label: "Amount", value: "${_pendingTx!.amount.toStringAsFixed(2)} DoK", isBold: true),
                 const Spacer(),
                 SizedBox(
                   width: double.infinity,

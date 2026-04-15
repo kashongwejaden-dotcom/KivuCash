@@ -102,7 +102,7 @@ class _SendScreenState extends State<SendScreen> {
             TextField(
               controller: _amountController,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: "Amount", border: OutlineInputBorder()),
+              decoration: const InputDecoration(labelText: "Amount (DoK)", border: OutlineInputBorder()),
             ),
             const SizedBox(height: 32),
             if (_targetEndpointId == null)
