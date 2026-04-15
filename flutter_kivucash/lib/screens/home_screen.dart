@@ -4,6 +4,7 @@ import '../services/database_service.dart';
 import '../services/crypto_service.dart';
 import './send_screen.dart';
 import './receive_screen.dart';
+import './recharge_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -78,6 +79,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     label: "Receive",
                     color: Colors.green,
                     onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ReceiveScreen())).then((_) => _loadData()),
+                  ),
+                  _ActionButton(
+                    icon: Icons.add_card,
+                    label: "Recharge",
+                    color: Colors.orange,
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RechargeScreen())).then((_) => _loadData()),
                   ),
                 ],
               ),

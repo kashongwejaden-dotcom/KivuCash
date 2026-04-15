@@ -31,7 +31,7 @@ function cn(...inputs: ClassValue[]) {
 }
 
 // --- Types ---
-type Screen = 'home' | 'send' | 'receive' | 'success';
+type Screen = 'home' | 'send' | 'receive' | 'success' | 'recharge';
 
 // --- Components ---
 
@@ -241,6 +241,13 @@ export default function App() {
                       <Download size={24} />
                       <span className="text-[11px] font-bold uppercase tracking-wider">Receive</span>
                     </button>
+                    <button 
+                      onClick={() => setAliceScreen('recharge')}
+                      className="col-span-2 flex items-center justify-center gap-3 p-4 bg-zinc-900 border border-zinc-800 text-orange-400 rounded-2xl hover:bg-zinc-800 transition-all active:scale-95"
+                    >
+                      <QrCode size={20} />
+                      <span className="text-[11px] font-bold uppercase tracking-wider">Recharge Wallet</span>
+                    </button>
                   </div>
 
                   <div className="mb-6">
@@ -304,6 +311,39 @@ export default function App() {
                         {isTransferring ? "Broadcasting..." : "Initiate P2P Transfer"}
                       </button>
                     </div>
+                  </div>
+                </div>
+              )}
+
+              {aliceScreen === 'recharge' && (
+                <div className="pt-4 flex flex-col h-full">
+                  <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-[2.5rem] mb-8 text-center">
+                    <div className="w-16 h-16 bg-orange-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <QrCode size={32} className="text-orange-500" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-2">Scan Voucher</h3>
+                    <p className="text-xs text-zinc-500">Scan a KivuCash scratch card or agent QR code to top up your balance.</p>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <button 
+                      onClick={() => {
+                        setAliceState(prev => ({ ...prev, balance: prev.balance + 50 }));
+                        setAliceScreen('home');
+                      }}
+                      className="w-full bg-orange-500 text-zinc-950 font-bold py-4 rounded-2xl hover:bg-orange-400 transition-all active:scale-95"
+                    >
+                      Redeem 50 DoK Voucher
+                    </button>
+                    <button 
+                      onClick={() => {
+                        setAliceState(prev => ({ ...prev, balance: prev.balance + 100 }));
+                        setAliceScreen('home');
+                      }}
+                      className="w-full bg-zinc-900 border border-zinc-800 text-white font-bold py-4 rounded-2xl hover:bg-zinc-800 transition-all active:scale-95"
+                    >
+                      Redeem 100 DoK Voucher
+                    </button>
                   </div>
                 </div>
               )}
