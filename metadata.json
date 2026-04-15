@@ -1,0 +1,6 @@
+{
+  "name": "KivuCash: Offline-First Payment System",
+  "description": "A secure, P2P digital cash system designed for low-connectivity regions using Ed25519 signatures and Bluetooth-style sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
